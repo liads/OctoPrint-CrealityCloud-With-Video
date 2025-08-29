@@ -502,12 +502,12 @@ class CrealityCloud(object):
                             elif "Bed Temperature" in line:
                                 self._logger.info("#################" +str(line))
                                 bedTemp2 = int(line.replace(";Bed Temperature:", ""))
-                            elif "M140" in line:
-                                self._logger.info("#################" + str(line))
-                                nozzleTemp2 = int(line.replace("M140 S", ""))
                             elif "M104" in line:
                                 self._logger.info("#################" +str(line))
-                                bedTemp2 = int(line.replace("M104 S", ""))                                
+                                nozzleTemp2 = int(line.replace("M104 S", ""))
+                            elif "M140" in line:
+                                self._logger.info("#################" + str(line))
+                                bedTemp2 = int(line.replace("M140 S", ""))
             except:
                 self._logger.info("file not exist")    
             if nozzleTemp2 is not None:
