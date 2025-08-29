@@ -590,32 +590,32 @@ class CrealityCloud(object):
             self._aliprinter.state = 1
 
     # Report box version until success
-    def report_boxversion(self):
-        if self._iot_connected is False or self._aliprinter.connect == 0:
-            return
-        if self._aliprinter.bool_boxVersion != True:
-            try:
-                self._aliprinter.boxVersion = self._aliprinter._boxVersion
-            except:
-                pass
-            else:
-                self.bool_boxVersion = True
-                self._report_boxversion.cancel()
-        else:
-            self._report_boxversion.cancel()
+    # def report_boxversion(self):
+    #     if self._iot_connected is False or self._aliprinter.connect == 0:
+    #         return
+    #     if self._aliprinter.bool_boxVersion != True:
+    #         try:
+    #             self._aliprinter.boxVersion = self._aliprinter._boxVersion
+    #         except:
+    #             pass
+    #         else:
+    #             self.bool_boxVersion = True
+    #             self._report_boxversion.cancel()
+    #     else:
+    #         self._report_boxversion.cancel()
 
-    def gcode_curFeedratePct(self):
-        if not self._aliprinter._str_curFeedratePct:
-            return
-        else:
-            try:
-                S_location = self._aliprinter._str_curFeedratePct.find("S")
-                int_curfeedratepct = self._aliprinter._str_curFeedratePct[
-                    S_location + 1 : len(self._aliprinter._str_curFeedratePct)
-                ]
-                self._aliprinter.curFeedratePct = int(int_curfeedratepct)
-            except Exception as e:
-                self._logger.error(e)
+    # def gcode_curFeedratePct(self):
+    #     if not self._aliprinter._str_curFeedratePct:
+    #         return
+    #     else:
+    #         try:
+    #             S_location = self._aliprinter._str_curFeedratePct.find("S")
+    #             int_curfeedratepct = self._aliprinter._str_curFeedratePct[
+    #                 S_location + 1 : len(self._aliprinter._str_curFeedratePct)
+    #             ]
+    #             self._aliprinter.curFeedratePct = int(int_curfeedratepct)
+    #         except Exception as e:
+    #             self._logger.error(e)
 
     def start_active_service(self, country):
         if self._active_service_thread is not None:
