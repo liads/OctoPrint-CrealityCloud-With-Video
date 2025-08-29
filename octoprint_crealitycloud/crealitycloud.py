@@ -117,7 +117,7 @@ class CrealityCloud(object):
                 int_curfeedratepct = self._aliprinter._str_curFeedratePct[
                     S_location + 1 : len(self._aliprinter._str_curFeedratePct)
                 ]
-                self._aliprinter.curFeedratePct = int(int_curfeedratepct)
+                self._aliprinter.onPrinterCurFeedratePct(int(int_curfeedratepct))
             except Exception as e:
                 self._logger.error(e)
 
@@ -511,11 +511,11 @@ class CrealityCloud(object):
             except:
                 self._logger.info("file not exist")    
             if nozzleTemp2 is not None:
-                self._aliprinter.nozzleTemp2 = nozzleTemp2
-            
+                self._aliprinter.onPrinterNozzleTemp2(nozzleTemp2)
+
             if bedTemp2 is not None:
-                self._aliprinter.bedTemp2 = bedTemp2
-                
+                self._aliprinter.onPrinterBedTemp2(bedTemp2)
+
             #remove gcode in temp folder
             if os.path.exists(self._aliprinter.gcode_file):
                 try:

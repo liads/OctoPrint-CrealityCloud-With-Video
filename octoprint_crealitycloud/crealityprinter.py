@@ -261,6 +261,11 @@ class CrealityPrinter(object):
             self.printer.feed_rate(self._curFeedratePct)
             self._telemetry_msg["curFeedratePct"] = self._curFeedratePct
 
+    def onPrinterCurFeedratePct(self, v):
+        if self._curFeedratePct != v:
+            self._curFeedratePct = int(v)
+            self._telemetry_msg["curFeedratePct"] = self._curFeedratePct
+
     # get local ip address show in the CrealityCloud App
     def ipAddress(self):
         interface_address = None
@@ -419,6 +424,11 @@ class CrealityPrinter(object):
             self.printer.set_temperature("tool0", int(v))
             self._attributes_msg["nozzleTemp2"] = int(self._nozzleTemp2)
 
+    def onPrinterNozzleTemp2(self, v):
+        if int(v) != int(self._nozzleTemp2):
+            self._nozzleTemp2 = int(v)
+            self._attributes_msg["nozzleTemp2"] = int(self._nozzleTemp2)
+
     @property
     def bedTemp(self):
         return self._bedTemp
@@ -438,6 +448,11 @@ class CrealityPrinter(object):
         if int(v) != int(self._bedTemp2):
             self._bedTemp2 = int(v)
             self.printer.set_temperature("bed", int(v))
+            self._attributes_msg["bedTemp2"] = int(self._bedTemp2)
+
+    def onPrinterBedTemp2(self, v):
+        if int(v) != int(self._bedTemp2):
+            self._bedTemp2 = int(v)
             self._attributes_msg["bedTemp2"] = int(self._bedTemp2)
 
     @property
