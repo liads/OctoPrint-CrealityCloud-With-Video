@@ -305,16 +305,16 @@ class CrealityPrinter(object):
     @gcodeCmd.setter
     def gcodeCmd(self, v):
         self._gcodeCmd = v
-        if v is not None:
-            self.printer.commands([v])
-        self._attributes_msg["gcodeCmd"] = self._gcodeCmd
-        if self._gcodeCmd.find('G0') >= 0:
-            position = self._gcodeCmd.find('G0') + 2
-            self._attributes_msg["setPosition"] = self._gcodeCmd[position:]
-        elif self._gcodeCmd.find("G28 X Y") >= 0:
-            self._attributes_msg["setPosition"] = "X0 Y0"
-        elif self._gcodeCmd.find("G28 Z") >= 0:
-            self._attributes_msg["setPosition"] = "Z0"
+    #     if v is not None:
+    #         self.printer.commands([v])
+    #     self._attributes_msg["gcodeCmd"] = self._gcodeCmd
+    #     if self._gcodeCmd.find('G0') >= 0:
+    #         position = self._gcodeCmd.find('G0') + 2
+    #         self._attributes_msg["setPosition"] = self._gcodeCmd[position:]
+    #     elif self._gcodeCmd.find("G28 X Y") >= 0:
+    #         self._attributes_msg["setPosition"] = "X0 Y0"
+    #     elif self._gcodeCmd.find("G28 Z") >= 0:
+    #         self._attributes_msg["setPosition"] = "Z0"
 
     @property
     def state(self):
